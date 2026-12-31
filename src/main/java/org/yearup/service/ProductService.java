@@ -24,11 +24,10 @@ public class ProductService
                 : productRepository.findAll();
 
         return products.stream()
-                       .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
-                       .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
-                       .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
-                       .toList();
+                .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
+                .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
+                .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
+                .toList();
     }
 
     public List<Product> listByCategoryId(int categoryId)
@@ -55,6 +54,7 @@ public class ProductService
         existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
+        existing.setStock(product.getStock());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
         return productRepository.save(existing);
